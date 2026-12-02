@@ -1,0 +1,12 @@
+name: gpu-lock-probe
+on:
+  push:
+    branches: [yueming/gpu-lock-probe]
+jobs:
+  probe:
+    runs-on: [self-hosted, aliyun-1-2gpu-0]
+    steps:
+      - run: |
+          echo "runner=$RUNNER_NAME CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES start=$(date -u +%FT%TZ)"
+          sleep 90
+          echo "end=$(date -u +%FT%TZ)"
